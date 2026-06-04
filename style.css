@@ -1,0 +1,302 @@
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #f8fafc;
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ef4444;
+    border-radius: 10px;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(220, 38, 38, 0.08);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+
+.form-input {
+    transition: all 0.3s ease;
+    border: 2px solid #e2e8f0;
+}
+
+.form-input:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.modal-overlay {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.step-card {
+    border: 1px solid rgba(226, 232, 240, 0.5);
+}
+.step-card:hover {
+    transform: translateY(-10px);
+}
+
+.text-glow-red {
+    text-shadow: 0 0 40px rgba(239, 68, 68, 0.3);
+}
+
+.shadow-glow-red {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+}
+
+.shadow-glow-blue {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+}
+
+/* ================================================
+   NAVBAR — حماية اللوجو تماماً
+   ================================================ */
+#navbar a.site-logo,
+#navbar a.site-logo:hover,
+#navbar a.site-logo:active,
+#navbar a.site-logo:focus,
+#navbar a.site-logo * {
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    border: none !important;
+    outline: none !important;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+/* ================================================
+   NAVBAR — عناصر الـ nav الأساسية (تحول ناعم)
+   ================================================ */
+.nav-item {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.45rem 0.85rem;
+    border-radius: 9999px;
+    border: 1.5px solid transparent;
+    color: #475569;
+    position: relative;
+    transition:
+        color 0.22s ease,
+        background 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        transform 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* -------  Hover (ديسكتوب)  ------- */
+.nav-item:hover:not(.nav-link-active) {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.08);
+    border-color: rgba(220, 38, 38, 0.18);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.12);
+}
+
+/* -------  Active (الصفحة الحالية — ديسكتوب)  ------- */
+.nav-link-active:not(.site-logo),
+#navbar a[href].nav-link-active:not(.site-logo) {
+    color: #dc2626 !important;
+    background: rgba(220, 38, 38, 0.12) !important;
+    border-color: rgba(220, 38, 38, 0.28) !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.15) !important;
+    border-radius: 9999px;
+    /* نقطة حمراء صغيرة تحت النص كمؤشر */
+}
+
+.nav-link-active:not(.site-logo)::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: #dc2626;
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(220, 38, 38, 0.5);
+}
+
+/* ================================================
+   MOBILE MENU — القائمة الجانبية
+   ================================================ */
+#mobile-menu a:not(.site-logo) {
+    transition: color 0.2s, background 0.2s, padding-right 0.2s, border-color 0.2s;
+    border-right: 3px solid transparent;
+    border-radius: 0.75rem;
+}
+
+#mobile-menu a:not(.site-logo):hover {
+    color: #dc2626 !important;
+    background: rgba(220, 38, 38, 0.07) !important;
+    padding-right: 1.4rem !important;
+    border-right-color: #dc2626 !important;
+    border-radius: 0 0.75rem 0.75rem 0;
+}
+
+/* Active في الموبايل */
+#mobile-menu a.nav-link-active:not(.site-logo) {
+    color: #dc2626 !important;
+    background: rgba(220, 38, 38, 0.1) !important;
+    border-right: 4px solid #dc2626 !important;
+    font-weight: 800 !important;
+    padding-right: 1.4rem !important;
+    border-radius: 0 0.75rem 0.75rem 0;
+}
+
+/* ================================================
+   LOGO ANIMATIONS
+   ================================================ */
+#navbar .group:hover .fa-heart-pulse {
+    animation: heartPulse 1.5s infinite;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ================================================
+   AUTH AREA — الأزرار على اليسار
+   ================================================ */
+.nav-auth { display: none !important; }
+@media (min-width: 768px) {
+    .nav-auth { display: flex !important; align-items: center; gap: 0.75rem; }
+}
+
+/* ================================================
+   LOGO SIZING & RESPONSIVE
+   ================================================ */
+.site-logo img.logo-img {
+    height: 44px;
+    width: 44px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+.site-logo:hover img.logo-img {
+    transform: scale(1.08);
+}
+
+.logo-title {
+    font-size: clamp(0.9rem, 3.5vw, 1.3rem);
+    white-space: nowrap;
+}
+
+.logo-subtitle {
+    display: none;
+}
+@media (min-width: 480px) {
+    .logo-subtitle { display: block; }
+}
+
+/* ================================================
+   NAVBAR CONTAINER — منع الـ overflow على الموبايل
+   ================================================ */
+#navbar .container > div {
+    overflow: hidden;
+}
+
+/* إخفاء روابط الـ nav على الشاشات الصغيرة جداً */
+@media (max-width: 768px) {
+    #navbar .hidden.md\:flex.items-center.gap-1 {
+        display: none !important;
+    }
+}
+
+/* ================================================
+   BLOOD DRIP LOGO ANIMATION
+   ================================================ */
+.blood-logo-wrap {
+    position: relative;
+    overflow: visible;
+}
+.blood-drop {
+    position: absolute;
+    bottom: -1px;
+    width: 5px;
+    height: 0;
+    background: linear-gradient(to bottom, #dc2626, #7f1d1d);
+    border-radius: 0 0 50% 50%;
+    animation: bloodDrip 2.5s ease-in infinite;
+    opacity: 0;
+    z-index: 10;
+}
+.blood-drop:nth-child(2) { left: 22%; animation-delay: 0s; }
+.blood-drop:nth-child(3) { left: 50%; animation-delay: 0.85s; }
+.blood-drop:nth-child(4) { left: 74%; animation-delay: 1.7s; }
+
+@keyframes bloodDrip {
+    0%   { height: 0; opacity: 0; transform: translateY(0); }
+    15%  { opacity: 1; height: 0; }
+    55%  { height: 12px; opacity: 1; transform: translateY(0); }
+    80%  { height: 12px; opacity: 0.7; transform: translateY(12px); }
+    100% { height: 2px; opacity: 0; transform: translateY(24px); }
+}
+
+/* ================================================
+   CARD & GRID HELPERS
+   ================================================ */
+.cards-grid-equal { display: grid; align-items: stretch; }
+.card-full-h { height: 100%; }
+
+/* ================================================
+   RESPONSIVE TABLES
+   ================================================ */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 1rem;
+}
+
+table {
+    min-width: 600px;
+}
+
+table.no-min-width {
+    min-width: unset;
+}
+
+/* ================================================
+   MOBILE GENERAL HELPERS
+   ================================================ */
+@media (max-width: 640px) {
+    .mobile-stack { grid-template-columns: 1fr !important; }
+    .mobile-px { padding-left: 1rem !important; padding-right: 1rem !important; }
+    .mobile-text-sm { font-size: 0.8rem !important; }
+    .mobile-hide { display: none !important; }
+}
+
+/* ================================================
+   DASHBOARD SIDEBAR RESPONSIVE
+   ================================================ */
+@media (max-width: 768px) {
+    .sidebar-desktop { display: none; }
+}
+@media (min-width: 769px) {
+    .sidebar-mobile { display: none; }
+}
